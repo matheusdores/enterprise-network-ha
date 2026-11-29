@@ -1,23 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320">
 <defs><style>
-text{font-family:Arial,sans-serif;fill:#10243a}.title{font-size:34px;font-weight:700;fill:#fff}.sub{font-size:17px;fill:#dbeafe}.h{font-size:22px;font-weight:700}.node{fill:#fff;stroke:#2563eb;stroke-width:3;rx:14}.wan{fill:#eff6ff;stroke:#60a5fa;stroke-width:2;rx:18}.hq{fill:#f0fdf4;stroke:#16a34a;stroke-width:3;rx:18}.future{fill:#fff7ed;stroke:#ea580c;stroke-width:2;stroke-dasharray:10 8;rx:18}.link{stroke:#2563eb;stroke-width:4;fill:none}.label{font-size:15px;font-weight:600}.small{font-size:14px}.ip{font-size:14px;fill:#1d4ed8;font-weight:700}
+*{font-family:Arial,Helvetica,sans-serif} .bg{fill:#f5f7fb}.header{fill:#142b49}.title{font-size:36px;font-weight:700;fill:#fff}.subtitle{font-size:18px;fill:#dce8f5}.zone{fill:#fff;stroke:#9aabc0;stroke-width:3}.wan{fill:#eef5ff;stroke:#3975bd;stroke-width:3}.hq{fill:#effaf3;stroke:#27834c;stroke-width:3}.node{fill:#fff;stroke:#244f7c;stroke-width:3}.router{fill:#e3efff;stroke:#1e5b9b;stroke-width:3}.switch{fill:#e7f5eb;stroke:#27834c;stroke-width:3}.host{fill:#fff;stroke:#566579;stroke-width:3}.h{font-size:25px;font-weight:700;fill:#16324f}.p{font-size:18px;fill:#203b58}.small{font-size:16px;fill:#203b58}.ip{font-size:16px;font-weight:700;fill:#174f91}.link{stroke:#2867a5;stroke-width:4;fill:none}.trunk{stroke:#23834c;stroke-width:5;fill:none}.tag{fill:#fff;stroke:#8ca4bf;stroke-width:1.5;rx:8}.tagtext{font-size:15px;font-weight:700;fill:#173b62}.section{font-size:24px;font-weight:700;fill:#173b62}.note{font-size:16px;fill:#475569}
 </style></defs>
-<rect width="1600" height="1050" fill="#f8fafc"/><rect width="1600" height="82" fill="#102d50"/>
-<text x="55" y="52" class="title">ENTERPRISE NETWORK HA — TOPOLOGIA ATUAL</text><text x="58" y="112" class="h">WAN MULTI-ISP · AS 65001 / 65002 / 65010</text>
-<rect x="40" y="135" width="1520" height="330" class="wan"/>
-<rect x="100" y="185" width="250" height="95" class="node"/><text x="225" y="220" text-anchor="middle" class="h">ISP-01</text><text x="225" y="250" text-anchor="middle">AS 65001</text>
-<rect x="1250" y="185" width="250" height="95" class="node"/><text x="1375" y="220" text-anchor="middle" class="h">ISP-02</text><text x="1375" y="250" text-anchor="middle">AS 65002</text>
-<rect x="430" y="340" width="280" height="90" class="node"/><text x="570" y="375" text-anchor="middle" class="h">EDGE-01</text><text x="570" y="405" text-anchor="middle">AS 65010 · principal</text>
-<rect x="890" y="340" width="280" height="90" class="node"/><text x="1030" y="375" text-anchor="middle" class="h">EDGE-02</text><text x="1030" y="405" text-anchor="middle">AS 65010 · backup/prepend</text>
-<path d="M225 280 L500 340 M225 280 L960 340 M1375 280 L680 340 M1375 280 L1100 340" class="link"/>
-<text x="315" y="300" class="ip">10.250.0.0/30 · ISP1–EDGE1</text><text x="650" y="305" class="ip">10.250.0.4/30 · ISP1–EDGE2</text><text x="930" y="305" class="ip">10.250.0.8/30 · ISP2–EDGE1</text><text x="1190" y="300" class="ip">10.250.0.12/30 · ISP2–EDGE2</text>
-<rect x="40" y="500" width="1050" height="500" class="hq"/><text x="75" y="545" class="h">HQ — MATRIZ</text>
-<rect x="430" y="600" width="300" height="100" class="node"/><text x="580" y="640" text-anchor="middle" class="h">CORE · L3</text><text x="580" y="670" text-anchor="middle">OSPF 10 · Área 0</text>
-<path d="M570 430 L500 600 M1030 430 L660 600" class="link"/><text x="360" y="510" class="ip">EDGE-01 e1/2 .2 ↔ CORE e0/1 .1</text><text x="730" y="510" class="ip">EDGE-02 e1/2 .6 ↔ CORE e0/2 .5</text>
-<rect x="430" y="760" width="300" height="85" class="node"/><text x="580" y="795" text-anchor="middle" class="h">R5 · SWITCH L2</text><text x="580" y="822" text-anchor="middle">e0/0 trunk VLAN 20,30</text><path d="M580 700 L580 760" class="link"/>
-<rect x="100" y="880" width="300" height="90" class="node"/><text x="250" y="915" text-anchor="middle" class="h">VPC · USERS</text><text x="250" y="945" text-anchor="middle">VLAN 20 · DHCP 10.10.20.21</text>
-<rect x="760" y="880" width="270" height="90" class="node"/><text x="895" y="915" text-anchor="middle" class="h">LINUX · SERVERS</text><text x="895" y="945" text-anchor="middle">VLAN 30 · DHCP pool</text>
-<path d="M500 845 L250 880 M660 845 L895 880" class="link"/><text x="125" y="860" class="label">R5 e0/1 · access VLAN 20</text><text x="755" y="860" class="label">R5 e0/2 · access VLAN 30</text>
-<rect x="1140" y="500" width="420" height="500" class="future"/><text x="1175" y="545" class="h">BR01 — PLANEJADO</text><text x="1175" y="600" class="label">Ainda não configurado</text><text x="1175" y="650" class="small">• LAN e VLANs próprias</text><text x="1175" y="690" class="small">• Equipamento de borda</text><text x="1175" y="730" class="small">• VPN/roteamento entre sites</text><text x="1175" y="770" class="small">• Endereçamento a definir</text>
-<text x="75" y="1030" class="small">HQ: VLAN 20 10.10.20.0/24 · GW 10.10.20.1 | VLAN 30 10.10.30.0/24 · GW 10.10.30.1 | Prefixos HQ anunciados via BGP</text>
+<rect class="bg" width="1800" height="1320"/><rect class="header" width="1800" height="100"/>
+<text class="title" x="55" y="52">ENTERPRISE NETWORK HA</text><text class="subtitle" x="58" y="80">Topologia oficial implementada — WAN multi-ISP e HQ</text>
+
+<rect class="wan" x="65" y="130" width="1670" height="420" rx="22"/>
+<text class="section" x="100" y="175">WAN · MULTI-ISP</text>
+<!-- ISP routers -->
+<rect class="router" x="250" y="215" width="300" height="105" rx="16"/><text class="h" x="400" y="255" text-anchor="middle">ISP-01</text><text class="p" x="400" y="287" text-anchor="middle">AS 65001</text>
+<rect class="router" x="1250" y="215" width="300" height="105" rx="16"/><text class="h" x="1400" y="255" text-anchor="middle">ISP-02</text><text class="p" x="1400" y="287" text-anchor="middle">AS 65002</text>
+<!-- Edge routers -->
+<rect class="router" x="420" y="405" width="330" height="105" rx="16"/><text class="h" x="585" y="447" text-anchor="middle">EDGE-01</text><text class="p" x="585" y="480" text-anchor="middle">AS 65010</text>
+<rect class="router" x="1050" y="405" width="330" height="105" rx="16"/><text class="h" x="1215" y="447" text-anchor="middle">EDGE-02</text><text class="p" x="1215" y="480" text-anchor="middle">AS 65010</text>
+<!-- Four WAN links -->
+<path class="link" d="M400 320 L545 405"/><path class="link" d="M400 320 L1165 405"/><path class="link" d="M1400 320 L665 405"/><path class="link" d="M1400 320 L1290 405"/>
+<rect class="tag" x="360" y="345" width="220" height="48"/><text class="tagtext" x="470" y="365" text-anchor="middle">ISP-01 e1/0 ↔ EDGE-01 e1/1</text><text class="ip" x="470" y="385" text-anchor="middle">10.250.0.1 ↔ .2 /30</text>
+<rect class="tag" x="840" y="335" width="235" height="48"/><text class="tagtext" x="957" y="355" text-anchor="middle">ISP-01 e1/1 ↔ EDGE-02 e1/1</text><text class="ip" x="957" y="375" text-anchor="middle">10.250.0.5 ↔ .6 /30</text>
+<rect class="tag" x="680" y="265" width="235" height="48"/><text class="tagtext" x="797" y="285" text-anchor="middle">ISP-02 e1/0 ↔ EDGE-01 e1/0</text><text class="ip" x="797" y="305" text-anchor="middle">10.250.0.9 ↔ .10 /30</text>
+<rect class="tag" x="1210" y="345" width="235" height="48"/><text class="tagtext" x="1327" y="365" text-anchor="middle">ISP-02 e1/1 ↔ EDGE-02 e1/0</text><text class="ip" x="1327" y="385" text-anchor="middle">10.250.0.13 ↔ .14 /30</text>
+
+<rect class="hq" x="65" y="590" width="1670" height="650" rx="22"/><text class="section" x="100" y="635">HQ · MATRIZ</text>
+<!-- CORE -->
+<rect class="switch" x="650" y="720" width="500" height="125" rx="18"/><text class="h" x="900" y="770" text-anchor="middle">CORE · LAYER 3</text><text class="p" x="900" y="810" text-anchor="middle">OSPF 10 · Área 0 · Gateways VLAN</text>
+<!-- Edge to core links -->
+<path class="link" d="M585 510 L780 720"/><path class="link" d="M1215 510 L1020 720"/>
+<rect class="tag" x="280" y="575" width="340" height="58"/><text class="tagtext" x="450" y="598" text-anchor="middle">EDGE-01 e1/2 ↔ CORE e0/1</text><text class="ip" x="450" y="620" text-anchor="middle">10.255.0.2 ↔ 10.255.0.1 /30</text>
+<rect class="tag" x="1180" y="575" width="340" height="58"/><text class="tagtext" x="1350" y="598" text-anchor="middle">EDGE-02 e1/2 ↔ CORE e0/2</text><text class="ip" x="1350" y="620" text-anchor="middle">10.255.0.6 ↔ 10.255.0.5 /30</text>
+<!-- R5 -->
+<path class="trunk" d="M900 845 L900 930"/><rect class="tag" x="960" y="860" width="300" height="48"/><text class="tagtext" x="1110" y="880" text-anchor="middle">CORE e0/0 ↔ R5 e0/0</text><text class="ip" x="1110" y="900" text-anchor="middle">TRUNK 802.1Q · VLAN 20,30</text>
+<rect class="switch" x="700" y="930" width="400" height="100" rx="16"/><text class="h" x="900" y="970" text-anchor="middle">R5 · LAYER 2</text><text class="p" x="900" y="1005" text-anchor="middle">Switch de acesso</text>
+<!-- hosts -->
+<path class="trunk" d="M800 1030 L500 1120"/><path class="trunk" d="M1000 1030 L1300 1120"/>
+<rect class="host" x="260" y="1120" width="480" height="85" rx="14"/><text class="h" x="500" y="1155" text-anchor="middle">VPC · USERS</text><text class="p" x="500" y="1185" text-anchor="middle">R5 e0/1 ↔ VPC eth0 · VLAN 20 · 10.10.20.0/24</text>
+<rect class="host" x="1060" y="1120" width="480" height="85" rx="14"/><text class="h" x="1300" y="1155" text-anchor="middle">Linux · SERVERS</text><text class="p" x="1300" y="1185" text-anchor="middle">R5 e0/2 ↔ Linux e0 · VLAN 30 · 10.10.30.0/24</text>
+<text class="note" x="100" y="1278">Gateways no CORE: VLAN 20 = 10.10.20.1/24 · VLAN 30 = 10.10.30.1/24. DHCP configurado no CORE.</text>
 </svg>
