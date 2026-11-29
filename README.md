@@ -26,6 +26,9 @@ Projetar, implementar e validar conectividade WAN redundante, roteamento, switch
 7. Executar testes de falha e documentar evidências.
 
 ## Documentação
+- [Estado atual WAN + HQ](docs/06-current-state.md)
+- [Configurações registradas](docs/07-device-configs.md)
+- [Topologia atual com endereçamento](topology/current-hq.md)
 - [Arquitetura](docs/01-architecture.md)
 - [Inventário](docs/02-inventory.md)
 - [Endereçamento](docs/03-ip-plan.md)
