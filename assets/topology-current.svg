@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs><style>
+text{font-family:Arial,sans-serif;fill:#10243a}.title{font-size:34px;font-weight:700;fill:#fff}.sub{font-size:17px;fill:#dbeafe}.h{font-size:22px;font-weight:700}.node{fill:#fff;stroke:#2563eb;stroke-width:3;rx:14}.wan{fill:#eff6ff;stroke:#60a5fa;stroke-width:2;rx:18}.hq{fill:#f0fdf4;stroke:#16a34a;stroke-width:3;rx:18}.future{fill:#fff7ed;stroke:#ea580c;stroke-width:2;stroke-dasharray:10 8;rx:18}.link{stroke:#2563eb;stroke-width:4;fill:none}.label{font-size:15px;font-weight:600}.small{font-size:14px}.ip{font-size:14px;fill:#1d4ed8;font-weight:700}
+</style></defs>
+<rect width="1600" height="1050" fill="#f8fafc"/><rect width="1600" height="82" fill="#102d50"/>
+<text x="55" y="52" class="title">ENTERPRISE NETWORK HA — TOPOLOGIA ATUAL</text><text x="58" y="112" class="h">WAN MULTI-ISP · AS 65001 / 65002 / 65010</text>
+<rect x="40" y="135" width="1520" height="330" class="wan"/>
+<rect x="100" y="185" width="250" height="95" class="node"/><text x="225" y="220" text-anchor="middle" class="h">ISP-01</text><text x="225" y="250" text-anchor="middle">AS 65001</text>
+<rect x="1250" y="185" width="250" height="95" class="node"/><text x="1375" y="220" text-anchor="middle" class="h">ISP-02</text><text x="1375" y="250" text-anchor="middle">AS 65002</text>
+<rect x="430" y="340" width="280" height="90" class="node"/><text x="570" y="375" text-anchor="middle" class="h">EDGE-01</text><text x="570" y="405" text-anchor="middle">AS 65010 · principal</text>
+<rect x="890" y="340" width="280" height="90" class="node"/><text x="1030" y="375" text-anchor="middle" class="h">EDGE-02</text><text x="1030" y="405" text-anchor="middle">AS 65010 · backup/prepend</text>
+<path d="M225 280 L500 340 M225 280 L960 340 M1375 280 L680 340 M1375 280 L1100 340" class="link"/>
+<text x="315" y="300" class="ip">10.250.0.0/30 · ISP1–EDGE1</text><text x="650" y="305" class="ip">10.250.0.4/30 · ISP1–EDGE2</text><text x="930" y="305" class="ip">10.250.0.8/30 · ISP2–EDGE1</text><text x="1190" y="300" class="ip">10.250.0.12/30 · ISP2–EDGE2</text>
+<rect x="40" y="500" width="1050" height="500" class="hq"/><text x="75" y="545" class="h">HQ — MATRIZ</text>
+<rect x="430" y="600" width="300" height="100" class="node"/><text x="580" y="640" text-anchor="middle" class="h">CORE · L3</text><text x="580" y="670" text-anchor="middle">OSPF 10 · Área 0</text>
+<path d="M570 430 L500 600 M1030 430 L660 600" class="link"/><text x="360" y="510" class="ip">EDGE-01 e1/2 .2 ↔ CORE e0/1 .1</text><text x="730" y="510" class="ip">EDGE-02 e1/2 .6 ↔ CORE e0/2 .5</text>
+<rect x="430" y="760" width="300" height="85" class="node"/><text x="580" y="795" text-anchor="middle" class="h">R5 · SWITCH L2</text><text x="580" y="822" text-anchor="middle">e0/0 trunk VLAN 20,30</text><path d="M580 700 L580 760" class="link"/>
+<rect x="100" y="880" width="300" height="90" class="node"/><text x="250" y="915" text-anchor="middle" class="h">VPC · USERS</text><text x="250" y="945" text-anchor="middle">VLAN 20 · DHCP 10.10.20.21</text>
+<rect x="760" y="880" width="270" height="90" class="node"/><text x="895" y="915" text-anchor="middle" class="h">LINUX · SERVERS</text><text x="895" y="945" text-anchor="middle">VLAN 30 · DHCP pool</text>
+<path d="M500 845 L250 880 M660 845 L895 880" class="link"/><text x="125" y="860" class="label">R5 e0/1 · access VLAN 20</text><text x="755" y="860" class="label">R5 e0/2 · access VLAN 30</text>
+<rect x="1140" y="500" width="420" height="500" class="future"/><text x="1175" y="545" class="h">BR01 — PLANEJADO</text><text x="1175" y="600" class="label">Ainda não configurado</text><text x="1175" y="650" class="small">• LAN e VLANs próprias</text><text x="1175" y="690" class="small">• Equipamento de borda</text><text x="1175" y="730" class="small">• VPN/roteamento entre sites</text><text x="1175" y="770" class="small">• Endereçamento a definir</text>
+<text x="75" y="1030" class="small">HQ: VLAN 20 10.10.20.0/24 · GW 10.10.20.1 | VLAN 30 10.10.30.0/24 · GW 10.10.30.1 | Prefixos HQ anunciados via BGP</text>
+</svg>
